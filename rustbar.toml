@@ -1,0 +1,30 @@
+[bar]
+height = 38
+position = "top"
+font_size = 12
+font_family = "Segoe UI"
+padding = 8
+hide_on_fullscreen = true
+
+[theme]
+background = "#0d1016"
+foreground = "#f1f5f9"
+accent = "#38bdf8"
+separator = "#2a3242"
+widget_bg = "#151a23"
+widget_radius = 8
+
+[widgets]
+left = ["clock", "weather", "notepad"]
+center = ["cpu", "gpu", "ram"]
+right = ["downloads", "disk", "network", "volume"]
+
+[weather]
+city = "Sleman, YK"
+lat = -7.6985
+lon = 110.3689
+refresh_mins = 15
+
+[downloads]
+port = 6801
+app_path = 'C:\Users\Reanna\UltraDownloader\dist\UltraDownloader.exe'

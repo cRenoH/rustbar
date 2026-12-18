@@ -1,0 +1,241 @@
+# RustBar Theme Presets
+# Copy salah satu theme ke rustbar.toml
+
+# ==========================================
+# THEME 1: Dracula
+# ==========================================
+[bar]
+height = 32
+position = "top"
+font_size = 12.0
+font_family = "Segoe UI"
+padding = 8.0
+
+[theme]
+background = "#282a36"
+foreground = "#f8f8f2"
+accent = "#bd93f9"
+separator = "#44475a"
+widget_bg = "#44475a"
+widget_radius = 6.0
+
+[widgets]
+left = ["clock"]
+center = ["cpu", "ram"]
+right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 2: Nord
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#2e3440"
+# foreground = "#eceff4"
+# accent = "#88c0d0"
+# separator = "#3b4252"
+# widget_bg = "#3b4252"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 3: Gruvbox Dark
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#282828"
+# foreground = "#ebdbb2"
+# accent = "#b8bb26"
+# separator = "#3c3836"
+# widget_bg = "#3c3836"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 4: Catppuccin Mocha
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#1e1e2e"
+# foreground = "#cdd6f4"
+# accent = "#89b4fa"
+# separator = "#313244"
+# widget_bg = "#313244"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 5: Tokyo Night
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#1a1b26"
+# foreground = "#a9b1d6"
+# accent = "#7aa2f7"
+# separator = "#24283b"
+# widget_bg = "#24283b"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 6: One Dark
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#282c34"
+# foreground = "#abb2bf"
+# accent = "#61afef"
+# separator = "#3e4451"
+# widget_bg = "#3e4451"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 7: Solarized Dark
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#002b36"
+# foreground = "#839496"
+# accent = "#268bd2"
+# separator = "#073642"
+# widget_bg = "#073642"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 8: Material Ocean
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#0f111a"
+# foreground = "#8f93a2"
+# accent = "#82aaff"
+# separator = "#1e2030"
+# widget_bg = "#1e2030"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 9: Monokai Pro
+# ==========================================
+# [bar]
+# height = 32
+# position = "top"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#2d2a2e"
+# foreground = "#fcfcfa"
+# accent = "#ffd866"
+# separator = "#403e41"
+# widget_bg = "#403e41"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]
+
+
+# ==========================================
+# THEME 10: Ayu Dark
+# ==========================================
+# [bar]
+# height = 32
+# position = "bottom"
+# font_size = 12.0
+# font_family = "Segoe UI"
+# padding = 8.0
+
+# [theme]
+# background = "#0a0e14"
+# foreground = "#b3b1ad"
+# accent = "#ffb454"
+# separator = "#0d1016"
+# widget_bg = "#0d1016"
+# widget_radius = 6.0
+
+# [widgets]
+# left = ["clock"]
+# center = ["cpu", "ram"]
+# right = ["disk", "network", "volume"]

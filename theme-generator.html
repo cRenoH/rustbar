@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RustBar Theme Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e2e8f0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { margin-bottom: 10px; color: #7c3aed; }
+        .subtitle { color: #94a3b8; margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .panel {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        .panel h2 { 
+            color: #7c3aed; 
+            margin-bottom: 20px; 
+            font-size: 1.2em;
+            border-bottom: 2px solid #2a2a4a;
+            padding-bottom: 10px;
+        }
+        .field {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        input[type="color"] {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #2a2a4a;
+            border-radius: 8px;
+            cursor: pointer;
+            background: transparent;
+        }
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            background: #0f0f1a;
+            border: 2px solid #2a2a4a;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #7c3aed;
+        }
+        .preview {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .preview-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .widget {
+            background: var(--widget-bg);
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            font-size: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .widget-label {
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .widget-value {
+            color: var(--fg);
+        }
+        .widget-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: #4ade80;
+            width: 45%;
+            border-radius: 2px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        button:hover { background: #6d28d9; }
+        button:active { background: #5b21b6; }
+        textarea {
+            width: 100%;
+            min-height: 400px;
+            background: #0f0f1a;
+            border: 2px solid #2a2a4a;
+            border-radius: 8px;
+            color: #e2e8f0;
+            padding: 15px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            resize: vertical;
+            margin-top: 15px;
+        }
+        .preset {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #2a2a4a;
+            border-radius: 6px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .preset:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+        .presets {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 RustBar Theme Generator</h1>
+        <p class="subtitle">Customize your status bar theme visually</p>
+
+        <div class="presets">
+            <strong>Quick Presets:</strong><br>
+            <span class="preset" onclick="loadPreset('dracula')">Dracula</span>
+            <span class="preset" onclick="loadPreset('nord')">Nord</span>
+            <span class="preset" onclick="loadPreset('gruvbox')">Gruvbox</span>
+            <span class="preset" onclick="loadPreset('catppuccin')">Catppuccin</span>
+            <span class="preset" onclick="loadPreset('tokyo')">Tokyo Night</span>
+            <span class="preset" onclick="loadPreset('onedark')">One Dark</span>
+        </div>
+
+        <div class="grid">
+            <div class="panel">
+                <h2>Bar Settings</h2>
+                <div class="field">
+                    <label>Height (px)</label>
+                    <input type="number" id="height" value="32" min="24" max="64" oninput="update()">
+                </div>
+                <div class="field">
+                    <label>Position</label>
+                    <select id="position" onchange="update()">
+                        <option value="top">Top</option>
+                        <option value="bottom">Bottom</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Font Size</label>
+                    <input type="number" id="fontsize" value="12" min="8" max="20" step="0.5" oninput="update()">
+                </div>
+                <div class="field">
+                    <label>Font Family</label>
+                    <input type="text" id="fontfamily" value="Segoe UI" oninput="update()">
+                </div>
+                <div class="field">
+                    <label>Widget Padding</label>
+                    <input type="number" id="padding" value="8" min="4" max="20" oninput="update()">
+                </div>
+
+                <h2 style="margin-top: 30px;">Colors</h2>
+                <div class="field">
+                    <label>Background</label>
+                    <input type="color" id="background" value="#0f0f1a" oninput="update()">
+                </div>
+                <div class="field">
+                    <label>Foreground (Text)</label>
+                    <input type="color" id="foreground" value="#e2e8f0" oninput="update()">
+                </div>
+                <div class="field">
+                    <label>Accent (Labels)</label>
+                    <input type="color" id="accent" value="#7c3aed" oninput="update()">
+                </div>
+                <div class="field">
+                    <label>Widget Background</label>
+                    <input type="color" id="widgetbg" value="#1a1a2e" oninput="update()">
+                </div>
+                <div class="field">
+                    <label>Widget Radius</label>
+                    <input type="number" id="radius" value="6" min="0" max="16" step="1" oninput="update()">
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Preview</h2>
+                <div class="preview" id="preview">
+                    <div class="preview-bar">
+                        <div class="widget" style="min-width: 150px;">
+                            <span class="widget-value">18:46:23  08/11/2026</span>
+                        </div>
+                        <div class="widget">
+                            <span class="widget-label">CPU</span>
+                            <span class="widget-value">23%</span>
+                            <div class="widget-bar"></div>
+                        </div>
+                        <div class="widget">
+                            <span class="widget-label">RAM</span>
+                            <span class="widget-value">15.2/32.0G</span>
+                            <div class="widget-bar" style="width: 48%; background: #fbbf24;"></div>
+                        </div>
+                        <div class="widget">
+                            <span class="widget-label">DSK</span>
+                            <span class="widget-value">C:\ 67%</span>
+                            <div class="widget-bar" style="width: 67%; background: #fbbf24;"></div>
+                        </div>
+                        <div class="widget">
+                            <span class="widget-label">NET</span>
+                            <span class="widget-value">↓156 ↑42K</span>
+                        </div>
+                        <div class="widget">
+                            <span class="widget-label">VOL</span>
+                            <span class="widget-value">78%</span>
+                            <div class="widget-bar" style="width: 78%; background: #fbbf24;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 30px;">Generated TOML</h2>
+                <textarea id="output" readonly onclick="this.select()"></textarea>
+                <button onclick="copyToClipboard()">📋 Copy to Clipboard</button>
+                <button onclick="downloadConfig()" style="background: #059669;">💾 Download rustbar.toml</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const presets = {
+            dracula: { bg: '#282a36', fg: '#f8f8f2', accent: '#bd93f9', widgetbg: '#44475a' },
+            nord: { bg: '#2e3440', fg: '#eceff4', accent: '#88c0d0', widgetbg: '#3b4252' },
+            gruvbox: { bg: '#282828', fg: '#ebdbb2', accent: '#b8bb26', widgetbg: '#3c3836' },
+            catppuccin: { bg: '#1e1e2e', fg: '#cdd6f4', accent: '#89b4fa', widgetbg: '#313244' },
+            tokyo: { bg: '#1a1b26', fg: '#a9b1d6', accent: '#7aa2f7', widgetbg: '#24283b' },
+            onedark: { bg: '#282c34', fg: '#abb2bf', accent: '#61afef', widgetbg: '#3e4451' }
+        };
+
+        function loadPreset(name) {
+            const p = presets[name];
+            document.getElementById('background').value = p.bg;
+            document.getElementById('foreground').value = p.fg;
+            document.getElementById('accent').value = p.accent;
+            document.getElementById('widgetbg').value = p.widgetbg;
+            update();
+        }
+
+        function update() {
+            const bg = document.getElementById('background').value;
+            const fg = document.getElementById('foreground').value;
+            const accent = document.getElementById('accent').value;
+            const widgetbg = document.getElementById('widgetbg').value;
+            const radius = document.getElementById('radius').value + 'px';
+
+            document.documentElement.style.setProperty('--bg', bg);
+            document.documentElement.style.setProperty('--fg', fg);
+            document.documentElement.style.setProperty('--accent', accent);
+            document.documentElement.style.setProperty('--widget-bg', widgetbg);
+            document.documentElement.style.setProperty('--radius', radius);
+
+            generateToml();
+        }
+
+        function generateToml() {
+            const toml = `[bar]
+height = ${document.getElementById('height').value}
+position = "${document.getElementById('position').value}"
+font_size = ${document.getElementById('fontsize').value}
+font_family = "${document.getElementById('fontfamily').value}"
+padding = ${document.getElementById('padding').value}
+
+[theme]
+background = "${document.getElementById('background').value}"
+foreground = "${document.getElementById('foreground').value}"
+accent = "${document.getElementById('accent').value}"
+separator = "#2a2a4a"
+widget_bg = "${document.getElementById('widgetbg').value}"
+widget_radius = ${document.getElementById('radius').value}
+
+[widgets]
+left = ["clock"]
+center = ["cpu", "ram"]
+right = ["disk", "network", "volume"]
+`;
+            document.getElementById('output').value = toml;
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('output');
+            text.select();
+            document.execCommand('copy');
+            alert('✓ Config copied to clipboard!');
+        }
+
+        function downloadConfig() {
+            const text = document.getElementById('output').value;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'rustbar.toml';
+            a.click();
+        }
+
+        update();
+    </script>
+</body>
+</html>
